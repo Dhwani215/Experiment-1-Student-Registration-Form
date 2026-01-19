@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Banking Interface</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            width: 400px;
+        }
+
+        h1 {
+            font-size: 36px;
+            margin-bottom: 30px;
+        }
+
+        label {
+            font-size: 18px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: 1px solid #cfd6dd;
+            margin-bottom: 25px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        button {
+            flex: 1;
+            padding: 16px;
+            font-size: 20px;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .deposit {
+            background: linear-gradient(135deg, #2b6bff, #1e4cff);
+        }
+
+        .withdraw {
+            background: linear-gradient(135deg, #ff3b30, #e0211b);
+        }
+
+        .message {
+            margin-top: 25px;
+            font-size: 24px;
+            font-weight: bold;
+            color: red;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .container {
+                width: 90%;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Balance: $<span id="balance">1000</span></h1>
+
+    <label>Amount</label>
+    <input type="number" id="amount">
+
+    <div class="buttons">
+        <button class="deposit" onclick="deposit()">Deposit</button>
+        <button class="withdraw" onclick="withdraw()">Withdraw</button>
+    </div>
+
+    <div class="message" id="message"></div>
+</div>
+
+<script>
+    let balance = 1000;
+
+    function deposit() {
+        const amount = Number(document.getElementById("amount").value);
+        const message = document.getElementById("message");
+
+        if (amount <= 0 || isNaN(amount)) {
+            message.textContent = "Invalid amount!";
+            message.style.color = "red";
+            return;
+        }
+
+        balance += amount;
+        document.getElementById("balance").textContent = balance;
+        message.textContent = "";
+        document.getElementById("amount").value = "";
+    }
+
+    function withdraw() {
+        const amount = Number(document.getElementById("amount").value);
+        const message = document.getElementById("message");
+
+        if (amount <= 0 || isNaN(amount)) {
+            message.textContent = "Invalid amount!";
+            message.style.color = "red";
+            return;
+        }
+
+        if (amount<balance) {
+            message.textContent = "Invalid amount!";
+            message.style.color = "red";
+            return;
+        }
+
+        balance -= amount;
+        document.getElementById("balance").textContent = balance;
+        message.textContent = "";
+        document.getElementById("amount").value = "";
+    }
+</script>
+
+</body>
+</html>
